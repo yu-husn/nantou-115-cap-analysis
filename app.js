@@ -486,4 +486,3 @@ if(DATA.gradeRanks115){
  gr.after(section);
 }
 
-for(const section of document.querySelectorAll('main>section')){const a=document.createElement('a');a.className='btn back-top';a.href='#pageTop';a.textContent='↑ 回最上面';section.append(a)}

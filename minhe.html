@@ -43,6 +43,6 @@ async function script(src){return new Promise((ok,fail)=>{const e=document.creat
  await script('school-'+code+'.js?v=rank115-asc');if(REPORT.schoolCode!==code)throw Error('學校代碼不符');
  await Promise.all(REPORT.subjects.map(s=>script('questions-'+s.id+'.js')));
  for(const s of REPORT.subjects)for(const i of s.items){const q=QUESTIONS[s.id][i.questionKey];if(!q)throw Error('缺少題目 '+s.name+i.qid);i.doc={html:q.html+(q.scoring?'<h4>評分指引</h4>'+q.scoring:''),note:'題目閱讀版來源：'+q.source+'；已核對本校正答。原始校級Word請由首頁資料夾查閱。'}}
- await script('app.js?v=rank115-asc');document.getElementById('loading')?.remove();
+ await script('app.js?v=no-back-top');document.getElementById('loading')?.remove();
 }catch(e){document.getElementById('loading').textContent='資料未完整載入，請重新整理。'+e.message}})();
 </script></body></html>
